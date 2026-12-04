@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64">
+  <rect x="0.5" y="0.5" width="299" height="63" rx="14" fill="#F0A04B" stroke="#C47A2C"/>
+  <g fill="#1B120A" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="150" y="30" font-size="19" font-weight="700">↓  Скачать для Mac</text>
+    <text x="150" y="50" font-size="13" opacity="0.75">Процессор Apple, M1 и новее</text>
+  </g>
+</svg>

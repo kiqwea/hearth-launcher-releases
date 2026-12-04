@@ -3,12 +3,12 @@
 <p align="center">Быстрый и чистый лаунчер Minecraft: ник, версия, «Играть».</p>
 
 <p align="center">
-  <a href="https://github.com/kiqwea/hearth-launcher-releases/releases/latest/download/HearthLauncherSetup.exe"><img alt="Скачать для Windows" height="48" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Windows-F0A04B?style=for-the-badge"></a>
+  <a href="https://github.com/kiqwea/hearth-launcher-releases/releases/latest/download/HearthLauncherSetup.exe"><img alt="Скачать для Windows" src="assets/download-windows.svg" width="300"></a>
   &nbsp;
-  <a href="https://github.com/kiqwea/hearth-launcher-releases/releases/latest/download/HearthLauncher.dmg"><img alt="Скачать для Mac" height="48" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20Mac-F0A04B?style=for-the-badge"></a>
+  <a href="https://github.com/kiqwea/hearth-launcher-releases/releases/latest/download/HearthLauncher.dmg"><img alt="Скачать для Mac" src="assets/download-mac.svg" width="300"></a>
 </p>
 
-<p align="center"><sub>Windows 10 и 11 · Mac с процессором Apple (M1 и новее) · бесплатно, без рекламы</sub></p>
+<p align="center"><sub>Бесплатно, без рекламы. Лаунчер обновляется сам.</sub></p>
 
 <p align="center"><img src="assets/home.png" alt="Главный экран Hearth Launcher" width="760"></p>
 
