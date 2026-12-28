@@ -1,0 +1,38 @@
+[package]
+name = "hearth-core"
+description = "Ядро Hearth Launcher: версии Minecraft, загрузка файлов, Java и запуск игры"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+hex.workspace = true
+base64.workspace = true
+dirs.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+md-5.workspace = true
+zip.workspace = true
+reqwest.workspace = true
+regex-lite.workspace = true
+toml.workspace = true
+tar.workspace = true
+flate2.workspace = true
+tokio-tungstenite.workspace = true
+
+[target."cfg(windows)".dependencies]
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_Graphics_Gdi"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+trash = "5"
+
+[dev-dependencies]
+tracing-subscriber.workspace = true
+# Пример ely_live берёт вход Ely.by оттуда же, где его хранит лаунчер.
+keyring = { version = "3", features = ["windows-native", "apple-native"] }

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Установка Hearth Launcher</title>
+<style>
+  @font-face { font-family: Onest; font-weight: 400; src: url(fonts/onest-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+  @font-face { font-family: Onest; font-weight: 400; src: url(fonts/onest-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: Onest; font-weight: 600; src: url(fonts/onest-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+  @font-face { font-family: Onest; font-weight: 600; src: url(fonts/onest-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: Onest; font-weight: 700; src: url(fonts/onest-cyrillic-700-normal.woff2) format("woff2"); unicode-range: U+0400-04FF; }
+  @font-face { font-family: Onest; font-weight: 700; src: url(fonts/onest-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+
+  :root {
+    --bg: #141210; --card: #1c1915; --raised: #241e18; --hover: #2a241e; --line: #2a2520; --line-strong: #3a332c;
+    --ink: #ede6dd; --soft: #c9bfb3; --muted: #a39a8f; --faint: #8d857b;
+    --accent: #f0a04b; --accent-ink: #1b120a; --accent-soft: #2a1f15; --accent-text: #ffd29e; --link: #f3b46b;
+    --err: #ff8f80; --err-bg: #3a1d19;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink); font: 14px/1.45 Onest, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; user-select: none; overflow: hidden;
+    border: 1px solid var(--line); display: flex; flex-direction: column;
+  }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .titlebar { height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding-left: 14px; }
+  .titlebar span { font-size: 12px; color: var(--faint); pointer-events: none; }
+  .titlebar .buttons { display: flex; }
+  .titlebar button { width: 44px; height: 38px; border: 0; background: transparent; color: var(--faint); display: flex; align-items: center; justify-content: center; }
+  .titlebar button:hover { background: var(--hover); color: var(--ink); }
+  .titlebar button.close:hover { background: #c42b1c; color: #fff; }
+
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 6px 36px 30px; }
+  .logo { width: 84px; height: 84px; border-radius: 20px; filter: drop-shadow(0 10px 28px rgb(240 160 75 / 0.18)); }
+  h1 { margin: 14px 0 2px; font-size: 22px; font-weight: 700; }
+  .sub { color: var(--muted); font-size: 13px; min-height: 19px; }
+  .screen { width: 100%; flex: 1; display: none; flex-direction: column; margin-top: 22px; }
+  .screen.active { display: flex; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .label { font-size: 12px; color: var(--muted); }
+  .path { display: flex; gap: 8px; }
+  .path div { flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--line-strong); border-radius: 10px; padding: 9px 12px; color: var(--soft); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+  .btn { border-radius: 10px; padding: 9px 14px; font-weight: 600; font-size: 13px; border: 1px solid var(--line-strong); background: var(--raised); color: var(--ink); }
+  .btn:hover { background: var(--hover); }
+
+  .check { margin-top: 14px; display: flex; align-items: center; gap: 9px; background: none; border: 0; padding: 0; color: var(--soft); font-size: 13px; align-self: flex-start; }
+  .check .box { width: 17px; height: 17px; border-radius: 5px; border: 1px solid var(--line-strong); background: var(--card); display: flex; align-items: center; justify-content: center; transition: background .15s, border-color .15s; }
+  .check[aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); }
+  .check .box svg { opacity: 0; }
+  .check[aria-checked="true"] .box svg { opacity: 1; }
+
+  .spacer { flex: 1; }
+  .primary { width: 100%; border: 0; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 700; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; gap: 10px; transition: filter .15s; }
+  .primary:hover { filter: brightness(1.08); }
+  .note { margin-top: 10px; text-align: center; font-size: 12px; color: var(--faint); }
+
+  .stage { font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .stage small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bar div { height: 100%; width: 0; border-radius: 3px; background: var(--accent); transition: width .2s; }
+  .bar.indeterminate div { width: 30%; animation: slide 1.1s ease-in-out infinite; }
+  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+  .steps { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--faint); }
+  .steps .done { color: var(--soft); }
+  .steps .now { color: var(--ink); }
+
+  .center { align-items: center; text-align: center; }
+  .ok { width: 46px; height: 46px; border-radius: 23px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .row { width: 100%; display: flex; gap: 10px; }
+  .row .btn { flex: 0 0 auto; padding: 14px 18px; font-size: 14px; }
+  .error { width: 100%; background: var(--err-bg); border: 1px solid #5a2a24; color: var(--err); border-radius: 12px; padding: 12px 14px; font-size: 13px; text-align: left; }
+</style>
+</head>
+<body>
+  <div class="titlebar" data-tauri-drag-region>
+    <span>Установка Hearth Launcher</span>
+    <div class="buttons">
+      <button id="min" aria-label="Свернуть"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button>
+      <button id="close" class="close" aria-label="Закрыть"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+  </div>
+
+  <main>
+    <img class="logo" src="icon.png" alt="">
+    <h1>Hearth Launcher</h1>
+    <div class="sub" id="sub">Быстрый и чистый лаунчер Minecraft</div>
+
+    <section class="screen active" id="s-start">
+      <div class="field">
+        <span class="label">Папка установки</span>
+        <div class="path">
+          <div id="dir" title=""></div>
+          <button class="btn" id="change">Изменить</button>
+        </div>
+      </div>
+      <button class="check" id="desktop" role="checkbox" aria-checked="true">
+        <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1b120a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        Ярлык на рабочем столе
+      </button>
+      <div class="spacer"></div>
+      <button class="primary" id="install">Установить</button>
+      <div class="note" id="note">Скачивается последняя версия, подпись проверяется</div>
+    </section>
+
+    <section class="screen" id="s-progress">
+      <div class="spacer"></div>
+      <div class="stage"><span id="stage">Скачиваю лаунчер</span><small id="amount"></small></div>
+      <div class="bar" id="bar"><div></div></div>
+      <div class="steps">
+        <span id="st-download">Скачать последнюю версию</span>
+        <span id="st-verify">Проверить подпись</span>
+        <span id="st-install">Установить и создать ярлыки</span>
+      </div>
+      <div class="spacer"></div>
+    </section>
+
+    <section class="screen center" id="s-done">
+      <div class="spacer"></div>
+      <div class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div style="font-size:16px;font-weight:600">Готово</div>
+      <div class="sub" id="done-text">Лаунчер установлен и сам будет обновляться</div>
+      <div class="spacer"></div>
+      <div class="row">
+        <button class="btn" id="close2">Закрыть</button>
+        <button class="primary" id="launch"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l14 9-14 9z"/></svg>Запустить</button>
+      </div>
+    </section>
+
+    <section class="screen" id="s-error">
+      <div class="spacer"></div>
+      <div class="error" id="error"></div>
+      <div class="spacer"></div>
+      <button class="primary" id="retry">Попробовать ещё раз</button>
+    </section>
+  </main>
+
+<script>
+  const { invoke } = window.__TAURI__.core;
+  const { listen } = window.__TAURI__.event;
+  const win = window.__TAURI__.window.getCurrentWindow();
+  const $ = (id) => document.getElementById(id);
+
+  let dir = "";
+  let exe = "";
+  let installedVersion = null;
+
+  function show(name) {
+    document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.id === "s-" + name));
+  }
+  function setDir(d) {
+    dir = d;
+    $("dir").textContent = "‎" + d; // направление ltr внутри rtl-обрезки: видно конец пути
+    $("dir").title = d;
+  }
+  function mb(b) { return (b / 1048576).toFixed(1).replace(".", ","); }
+
+  $("min").onclick = () => win.minimize();
+  $("close").onclick = () => win.close();
+  $("close2").onclick = () => win.close();
+  $("desktop").onclick = (e) => {
+    const b = e.currentTarget;
+    b.setAttribute("aria-checked", b.getAttribute("aria-checked") === "true" ? "false" : "true");
+  };
+  $("change").onclick = async () => {
+    const picked = await invoke("pick_dir", { current: dir });
+    if (picked) setDir(picked);
+  };
+
+  const STEPS = ["download", "verify", "install"];
+  const TITLES = { download: "Скачиваю лаунчер", verify: "Проверяю подпись", install: "Устанавливаю" };
+  listen("progress", ({ payload: p }) => {
+    $("stage").textContent = TITLES[p.stage];
+    const i = STEPS.indexOf(p.stage);
+    STEPS.forEach((s, j) => ($("st-" + s).className = j < i ? "done" : j === i ? "now" : ""));
+    const bar = $("bar");
+    if (p.stage === "download" && p.total > 0) {
+      bar.classList.remove("indeterminate");
+      bar.firstElementChild.style.width = (p.done / p.total) * 100 + "%";
+      $("amount").textContent = mb(p.done) + " / " + mb(p.total) + " МБ";
+    } else {
+      bar.classList.add("indeterminate");
+      $("amount").textContent = "";
+    }
+  });
+
+  async function install() {
+    show("progress");
+    $("bar").classList.add("indeterminate");
+    STEPS.forEach((s, j) => ($("st-" + s).className = j === 0 ? "now" : ""));
+    try {
+      exe = await invoke("install", { dir, desktop: $("desktop").getAttribute("aria-checked") === "true" });
+      show("done");
+    } catch (e) {
+      $("error").textContent = String(e);
+      show("error");
+    }
+  }
+  $("install").onclick = install;
+  $("retry").onclick = () => show("start");
+  $("launch").onclick = () => invoke("launch", { exe });
+
+  (async () => {
+    const info = await invoke("info");
+    setDir(info.dir);
+    installedVersion = info.installedVersion;
+    if (installedVersion) $("install").textContent = "Обновить";
+    try {
+      const latest = await invoke("latest");
+      if (installedVersion === latest.version) {
+        $("sub").textContent = "Версия " + latest.version + " уже установлена";
+        $("install").textContent = "Переустановить";
+      } else if (installedVersion) {
+        $("sub").textContent = "Обновление " + installedVersion + " → " + latest.version;
+      } else {
+        $("sub").textContent = "Версия " + latest.version;
+      }
+    } catch (e) {
+      $("note").textContent = String(e);
+    }
+  })();
+</script>
+</body>
+</html>

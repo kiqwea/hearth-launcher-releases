@@ -1,0 +1,29 @@
+[package]
+name = "hearth-setup"
+description = "Установщик Hearth Launcher: скачивает последнюю версию, проверяет подпись и ставит"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "hearth-setup"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# custom-protocol: интерфейс всегда из папки ui/, dev-сервера у установщика нет.
+tauri = { version = "2", features = ["custom-protocol"] }
+tauri-plugin-dialog = "2"
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+reqwest.workspace = true
+dirs.workspace = true
+minisign-verify = "0.2"
+base64 = "0.22"
+
+[target."cfg(windows)".dependencies]
+winreg = "0.52"

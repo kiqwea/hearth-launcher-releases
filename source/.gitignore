@@ -1,0 +1,14 @@
+/target
+/node_modules
+/dist
+# Собранные релизы (scripts/release.ps1)
+/release
+*.log
+.DS_Store
+
+# Ключи и секреты не должны попасть в репозиторий ни при каких условиях.
+*.key
+*.pem
+.env
+.env.*
+/installer/gen/schemas

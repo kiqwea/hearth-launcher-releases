@@ -1,0 +1,38 @@
+[package]
+name = "hearth-launcher"
+description = "Hearth Launcher: быстрый и чистый лаунчер Minecraft"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lib]
+# Суффикс `_lib` нужен, чтобы имя библиотеки не совпало с именем exe на Windows:
+# https://github.com/rust-lang/cargo/issues/8519
+name = "hearth_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+hearth-core = { path = "../crates/hearth-core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-updater = "2.14.1"
+tauri-plugin-process = "2.4.0"
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-dialog = "2"
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+minisign-verify = "0.2"
+base64 = "0.22"
+# Ключ входа Ely.by: диспетчер учётных данных Windows, на Mac — связка ключей.
+keyring = { version = "3", features = ["windows-native", "apple-native"] }
+sysinfo = { version = "0.40.4", default-features = false, features = ["system"] }
+tauri-plugin-notification = "2"
+
+[target."cfg(windows)".dependencies]
+winreg = "0.52"

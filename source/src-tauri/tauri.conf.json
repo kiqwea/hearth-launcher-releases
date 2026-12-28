@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Hearth Launcher",
+  "version": "0.5.4",
+  "identifier": "app.hearth.launcher",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Hearth Launcher",
+        "width": 1100,
+        "height": 700,
+        "minWidth": 900,
+        "minHeight": 580,
+        "center": true,
+        "backgroundColor": "#141210"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDcyRTFGQTU5NUEwNzVBQzAKUldUQVdnZGFXZnJoY2lXQ0tJME1MYm5JdWlKczA1UGNic3duMkM2anhYbGpyTFFlUFRVYml3dTUK",
+      "endpoints": [
+        "https://github.com/kiqwea/hearth-launcher-releases/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "fileAssociations": [
+      {
+        "ext": [
+          "mrpack"
+        ],
+        "name": "Hearth.Modpack",
+        "description": "Сборка Minecraft",
+        "role": "Viewer"
+      }
+    ],
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "languages": [
+          "Russian",
+          "English"
+        ],
+        "displayLanguageSelector": false
+      }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-"
+    }
+  }
+}
